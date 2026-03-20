@@ -1,26 +1,20 @@
 #include <iostream>
-#include <cstdlib>   // for malloc, free
+#include <cstdlib>
+#include <conio.h>
 
-int g_num1 = 10;     // stored in DATA segment
+int g_num1 = 10;          // global – DATA segment
 
 int main() {
-    int* ptr1;                       // on STACK
-    ptr1 = (int*)malloc(sizeof(int)); // HEAP allocation
-    *ptr1 = 5;                        // HEAP value
+    int* ptr1;            // local – STACK
+    ptr1 = (int*)malloc(sizeof(int));
+    *ptr1 = 5;            // value stored on HEAP
 
-    int* ptr2 = new int;              // another HEAP allocation
-    *ptr2 = 10;                       // HEAP value
+    int* ptr2 = new int;
+    *ptr2 = 10;           // another HEAP value
 
-    std::cout << "g_num1 = " << g_num1 << std::endl;
-    std::cout << "*ptr1 = " << *ptr1 << ", *ptr2 = " << *ptr2 << std::endl;
+    _getch();             //herr pause to inspect memory
 
-    // Pause (so you can inspect memory if you like)
-    std::cout << "Press Enter to continue...";
-    std::cin.get();
-
-    // Clean up
     free(ptr1);
     delete ptr2;
-
     return 0;
 }
